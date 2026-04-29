@@ -323,7 +323,7 @@ def get_videos():
                     video['sourceId'] = address['id']
                     video['sourceUrl'] = address['url']
                     
-                    video_tags = get_video_tags(address['id'], video['id'])
+                    video_tags = get_video_tags(address['url'], video['id'])
                     video['tags'] = [t for t in video_tags if t['upvotes'] > t['downvotes']]
                     
                     all_videos.append(video)
@@ -333,12 +333,12 @@ def get_videos():
     
     return jsonify({'success': True, 'videos': all_videos, 'total': len(all_videos)})
 
-def get_video_tags(source_id, video_id):
+def get_video_tags(source_url, video_id):
     tags = load_tags()
     video_tags = []
     
     for tag_id, tag in tags.items():
-        if tag.get('sourceId') == source_id and tag.get('videoId') == video_id:
+        if tag.get('sourceUrl') == source_url and tag.get('videoId') == video_id:
             video_tags.append(tag)
     
     return video_tags
@@ -384,17 +384,17 @@ def get_tags():
     if 'username' not in session:
         return jsonify({'success': False, 'message': '未登录'}), 401
     
-    source_id = request.args.get('sourceId')
+    source_url = request.args.get('sourceUrl')
     video_id = request.args.get('videoId')
     
-    if not source_id or not video_id:
+    if not source_url or not video_id:
         return jsonify({'success': False, 'message': '缺少必要参数'}), 400
     
     tags = load_tags()
     video_tags = []
     
     for tag_id, tag in tags.items():
-        if tag.get('sourceId') == source_id and tag.get('videoId') == video_id:
+        if tag.get('sourceUrl') == source_url and tag.get('videoId') == video_id:
             video_tags.append(tag)
     
     return jsonify({'success': True, 'tags': video_tags})
@@ -405,23 +405,22 @@ def add_tag():
         return jsonify({'success': False, 'message': '未登录'}), 401
     
     data = request.json
-    source_id = data.get('sourceId')
-    video_id = data.get('videoId')
     source_url = data.get('sourceUrl')
+    video_id = data.get('videoId')
     tag_name = data.get('tagName', '').strip()
     
-    if not source_id or not video_id or not tag_name:
+    if not source_url or not video_id or not tag_name:
         return jsonify({'success': False, 'message': '缺少必要参数'}), 400
     
     username = session['username']
     
-    if source_url and not is_user_in_community(username, source_url):
+    if not is_user_in_community(username, source_url):
         return jsonify({'success': False, 'message': '您不是该社区成员，无法添加标签'}), 403
     
     tags = load_tags()
     
     for tag_id, tag in tags.items():
-        if (tag.get('sourceId') == source_id and 
+        if (tag.get('sourceUrl') == source_url and 
             tag.get('videoId') == video_id and 
             tag.get('name', '').lower() == tag_name.lower()):
             return jsonify({'success': False, 'message': '该标签已存在'}), 400
@@ -429,7 +428,7 @@ def add_tag():
     tag_id = secrets.token_hex(8)
     new_tag = {
         'id': tag_id,
-        'sourceId': source_id,
+        'sourceUrl': source_url,
         'videoId': video_id,
         'name': tag_name,
         'addedBy': username,
@@ -503,17 +502,17 @@ def get_comments():
     if 'username' not in session:
         return jsonify({'success': False, 'message': '未登录'}), 401
     
-    source_id = request.args.get('sourceId')
+    source_url = request.args.get('sourceUrl')
     video_id = request.args.get('videoId')
     
-    if not source_id or not video_id:
+    if not source_url or not video_id:
         return jsonify({'success': False, 'message': '缺少必要参数'}), 400
     
     comments = load_comments()
     video_comments = []
     
     for comment_id, comment in comments.items():
-        if comment.get('sourceId') == source_id and comment.get('videoId') == video_id:
+        if comment.get('sourceUrl') == source_url and comment.get('videoId') == video_id:
             video_comments.append(comment)
     
     video_comments.sort(key=lambda x: x.get('createdAt', ''), reverse=True)
@@ -526,17 +525,16 @@ def add_comment():
         return jsonify({'success': False, 'message': '未登录'}), 401
     
     data = request.json
-    source_id = data.get('sourceId')
-    video_id = data.get('videoId')
     source_url = data.get('sourceUrl')
+    video_id = data.get('videoId')
     content = data.get('content', '').strip()
     
-    if not source_id or not video_id or not content:
+    if not source_url or not video_id or not content:
         return jsonify({'success': False, 'message': '缺少必要参数'}), 400
     
     username = session['username']
     
-    if source_url and not is_user_in_community(username, source_url):
+    if not is_user_in_community(username, source_url):
         return jsonify({'success': False, 'message': '您不是该社区成员，无法评论'}), 403
     
     comments = load_comments()
@@ -544,7 +542,7 @@ def add_comment():
     comment_id = secrets.token_hex(8)
     new_comment = {
         'id': comment_id,
-        'sourceId': source_id,
+        'sourceUrl': source_url,
         'videoId': video_id,
         'username': username,
         'content': content,
