@@ -419,12 +419,12 @@ const resetHideControlsTimeout = () => {
 }
 
 const loadTags = async () => {
-  if (!props.video.sourceId || !props.video.id) return
+  if (!props.video.sourceUrl || !props.video.id) return
   
   try {
     const response = await axios.get('/api/tags', {
       params: {
-        sourceId: props.video.sourceId,
+        sourceUrl: props.video.sourceUrl,
         videoId: props.video.id
       },
       withCredentials: true
@@ -438,12 +438,12 @@ const loadTags = async () => {
 }
 
 const loadComments = async () => {
-  if (!props.video.sourceId || !props.video.id) return
+  if (!props.video.sourceUrl || !props.video.id) return
   
   try {
     const response = await axios.get('/api/comments', {
       params: {
-        sourceId: props.video.sourceId,
+        sourceUrl: props.video.sourceUrl,
         videoId: props.video.id
       },
       withCredentials: true
@@ -468,13 +468,12 @@ const loadCurrentUser = async () => {
 }
 
 const addTag = async () => {
-  if (!newTagName.value.trim() || !props.video.sourceId || !props.video.id) return
+  if (!newTagName.value.trim() || !props.video.sourceUrl || !props.video.id) return
   
   try {
     const response = await axios.post('/api/tags', {
-      sourceId: props.video.sourceId,
-      videoId: props.video.id,
       sourceUrl: props.video.sourceUrl,
+      videoId: props.video.id,
       tagName: newTagName.value.trim()
     }, { withCredentials: true })
     
@@ -530,13 +529,12 @@ const voteTag = async (tag, voteType) => {
 }
 
 const submitComment = async () => {
-  if (!newComment.value.trim() || !props.video.sourceId || !props.video.id) return
+  if (!newComment.value.trim() || !props.video.sourceUrl || !props.video.id) return
   
   try {
     const response = await axios.post('/api/comments', {
-      sourceId: props.video.sourceId,
-      videoId: props.video.id,
       sourceUrl: props.video.sourceUrl,
+      videoId: props.video.id,
       content: newComment.value.trim()
     }, { withCredentials: true })
     
