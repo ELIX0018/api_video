@@ -18,6 +18,7 @@
             type="color"
             v-model="localSettings.progressBarColor"
             class="color-picker"
+            @input="handleColorChange"
             @change="saveSettings"
           />
           <span class="color-value">{{ localSettings.progressBarColor }}</span>
@@ -114,6 +115,12 @@ const saveSettings = async () => {
 
 const selectPresetColor = (color) => {
   localSettings.progressBarColor = color
+  saveSettings()
+}
+
+const handleColorChange = () => {
+  message.value = ''
+  messageType.value = ''
   saveSettings()
 }
 
