@@ -1,0 +1,33 @@
+{
+  "testuser": {
+    "username": "testuser",
+    "hashed_password": "5b9ad04c517e416fba1894da31caebfb:47e2d9a0bc422d593cb4b7529d438bff23865cb23fd1c5786b8eb5dbde25d7ee",
+    "api_addresses": [],
+    "settings": {
+      "progressBarColor": "#f75f7d"
+    }
+  },
+  "111": {
+    "username": "111",
+    "hashed_password": "9248e7eadead60381d41d6ecf58015f5:2f227024d2220664e60ea06ac7e648768b0e4bb7b67b25c5303cfdf5d2094b66",
+    "api_addresses": [
+      {
+        "id": "d2eb8270f1e4158c",
+        "url": "http://154.12.54.253:5020/api/videos",
+        "name": "111",
+        "createdAt": "2026-04-29T12:54:27.280384"
+      }
+    ],
+    "settings": {
+      "progressBarColor": "#ff4d4f"
+    }
+  },
+  "222": {
+    "username": "222",
+    "hashed_password": "77b9be23ccb911c4c2db576d23c09a5b:be7b66e6106f67ade09571b38413c37343e407491f75b646cd962a4f14d07de4",
+    "api_addresses": [],
+    "settings": {
+      "progressBarColor": "#f75f7d"
+    }
+  }
+}
