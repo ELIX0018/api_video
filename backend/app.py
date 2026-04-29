@@ -8,8 +8,22 @@ import requests
 from datetime import datetime
 
 app = Flask(__name__)
-app.secret_key = secrets.token_hex(16)
-CORS(app, supports_credentials=True)
+
+SECRET_KEY_FILE = os.path.join(os.path.dirname(__file__), 'secret_key.txt')
+
+def get_or_create_secret_key():
+    if os.path.exists(SECRET_KEY_FILE):
+        with open(SECRET_KEY_FILE, 'r') as f:
+            return f.read().strip()
+    else:
+        key = secrets.token_hex(32)
+        with open(SECRET_KEY_FILE, 'w') as f:
+            f.write(key)
+        return key
+
+app.secret_key = get_or_create_secret_key()
+
+CORS(app, supports_credentials=True, origins=["http://localhost:3000"])
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'data')
 USERS_FILE = os.path.join(DATA_DIR, 'users.json')
@@ -91,7 +105,7 @@ def login():
 
 @app.route('/api/logout', methods=['POST'])
 def logout():
-    session.pop('username', None)
+    session.clear()
     return jsonify({'success': True, 'message': '已登出'})
 
 @app.route('/api/user', methods=['GET'])
