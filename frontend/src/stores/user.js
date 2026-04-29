@@ -61,11 +61,8 @@ export const useUserStore = defineStore('user', {
       } catch (error) {
         console.error('Logout error:', error)
       } finally {
-        this.user = null
-        this.isLoggedIn = false
-        this.settings = {
-          progressBarColor: '#f75f7d'
-        }
+        this.$reset()
+        this.isInitialized = true
       }
     },
 
