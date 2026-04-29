@@ -25,7 +25,14 @@
   "222": {
     "username": "222",
     "hashed_password": "77b9be23ccb911c4c2db576d23c09a5b:be7b66e6106f67ade09571b38413c37343e407491f75b646cd962a4f14d07de4",
-    "api_addresses": [],
+    "api_addresses": [
+      {
+        "id": "ce3e52c779060502",
+        "url": "http://154.12.54.253:5020/api/videos",
+        "name": "222",
+        "createdAt": "2026-04-29T22:29:17.160686"
+      }
+    ],
     "settings": {
       "progressBarColor": "#f75f7d"
     }
