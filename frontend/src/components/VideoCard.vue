@@ -25,6 +25,19 @@
           来源: {{ video.sourceName }}
         </span>
       </div>
+      <div v-if="video.tags && video.tags.length > 0" class="video-tags">
+        <span 
+          v-for="tag in video.tags.slice(0, 3)" 
+          :key="tag.id" 
+          class="video-tag"
+          :title="`${tag.name} (赞成: ${tag.upvotes}, 反对: ${tag.downvotes})`"
+        >
+          {{ tag.name }}
+        </span>
+        <span v-if="video.tags.length > 3" class="more-tags">
+          +{{ video.tags.length - 3 }}
+        </span>
+      </div>
     </div>
   </div>
 </template>
@@ -184,5 +197,35 @@ const handleImageError = (e) => {
   background: #f0f2f5;
   padding: 2px 8px;
   border-radius: 4px;
+}
+
+.video-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f2f5;
+}
+
+.video-tag {
+  font-size: 11px;
+  color: #606266;
+  background: #f5f7fa;
+  padding: 3px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.video-tag:hover {
+  background: #e4e7ed;
+  color: #409eff;
+}
+
+.more-tags {
+  font-size: 11px;
+  color: #909399;
+  padding: 3px 6px;
 }
 </style>
