@@ -120,7 +120,7 @@
           <div class="tags-section">
             <div class="section-header">
               <h4 class="section-title">标签</h4>
-              <span class="tag-hint">（长按标签可投票）</span>
+              <span class="tag-hint">（点击标签可投票）</span>
             </div>
             
             <div class="tags-container">
@@ -132,11 +132,7 @@
                   'tag-approved': tag.upvotes > tag.downvotes,
                   'tag-rejected': tag.downvotes > tag.upvotes
                 }"
-                @mousedown="startTagLongPress(tag, $event)"
-                @mouseup="cancelTagLongPress(tag)"
-                @mouseleave="cancelTagLongPress(tag)"
-                @touchstart="startTagLongPress(tag, $event)"
-                @touchend="cancelTagLongPress(tag)"
+                @click="openVoteModal(tag)"
                 :title="`标签: ${tag.name} | 赞成: ${tag.upvotes} | 反对: ${tag.downvotes}`"
               >
                 <span class="tag-name">{{ tag.name }}</span>
@@ -158,8 +154,8 @@
               </div>
             </div>
             
-            <div v-if="activeTagForVote" class="vote-modal" @click.stop>
-              <div class="vote-modal-content">
+            <div v-if="activeTagForVote" class="vote-modal-overlay" @click="closeVoteModal">
+              <div class="vote-modal-content" @click.stop>
                 <h4>为标签投票</h4>
                 <p class="vote-tag-name">{{ activeTagForVote.name }}</p>
                 <div class="vote-buttons">
@@ -180,7 +176,7 @@
                     <span>反对 ({{ activeTagForVote.downvotes }})</span>
                   </button>
                 </div>
-                <button class="close-vote-modal" @click="closeVoteModal">取消</button>
+                <button class="close-vote-modal" @click="closeVoteModal">关闭</button>
               </div>
             </div>
           </div>
@@ -268,7 +264,6 @@ const comments = ref([])
 const newTagName = ref('')
 const newComment = ref('')
 const activeTagForVote = ref(null)
-const longPressTimer = ref(null)
 const currentUser = ref(null)
 
 let hideControlsTimeout = null
@@ -487,18 +482,8 @@ const addTag = async () => {
   }
 }
 
-const startTagLongPress = (tag, event) => {
-  event.preventDefault()
-  longPressTimer.value = setTimeout(() => {
-    activeTagForVote.value = tag
-  }, 500)
-}
-
-const cancelTagLongPress = (tag) => {
-  if (longPressTimer.value) {
-    clearTimeout(longPressTimer.value)
-    longPressTimer.value = null
-  }
+const openVoteModal = (tag) => {
+  activeTagForVote.value = tag
 }
 
 const closeVoteModal = () => {
@@ -621,9 +606,6 @@ onUnmounted(() => {
   document.body.style.overflow = ''
   if (hideControlsTimeout) {
     clearTimeout(hideControlsTimeout)
-  }
-  if (longPressTimer.value) {
-    clearTimeout(longPressTimer.value)
   }
 })
 </script>
@@ -1073,7 +1055,7 @@ onUnmounted(() => {
   cursor: not-allowed;
 }
 
-.vote-modal {
+.vote-modal-overlay {
   position: fixed;
   top: 0;
   left: 0;
